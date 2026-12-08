@@ -89,12 +89,11 @@
             border-bottom: 1px solid #eee; font-family: 'Lato', sans-serif; font-size: 0.95rem;
         }
         .loc-note a { color: var(--green); font-weight: 700; }
-        /* Takeaway/Restaurant/Visit Us cards: white bg, green top border, rounded, soft shadow */
+        /* Takeaway/Restaurant/Christmas hours cards: white bg, green top border, rounded, soft shadow */
         .info-card {
-            /* flex column so the starburst can be pushed to the bottom of every card:
-               that aligns the three of them even though the Visit Us card carries an
-               extra address line. align-items: stretch (the default) keeps each child
-               full width, so the centred text is unaffected. */
+            /* flex column so the starburst can be pushed to the bottom of every card.
+               align-items: stretch (the default) keeps each child full width, so the
+               centred text is unaffected. */
             display: flex;
             flex-direction: column;
             padding-bottom: 30px;
@@ -473,26 +472,10 @@
         }
         .info-card .btn-outline:hover { background: #D89A57; }
 
-        /* ---- Visit Us card: address + map link.
-           The Oliver's Too / Festival Place block was removed ahead of the
-           announcement; its rules below are kept so reinstating it is a
-           markup-only change. See PENDING-FESTIVAL-PLACE.md. ---- */
-        /* This card carries ONE address line where the others carry three, so the
-           starburst's margin-top:auto stranded it at the top with ~78px of dead
-           space below. Auto side margins make the address share that slack with
-           the button, centring it in the space above it. */
-        .info-card--visit .vu-addr {
-            margin: auto 0 6px;
-            font-size: 0.9rem;
-            line-height: 1.25;
-        }
-        .info-card .vu-new-inline {
-            margin: 6px 0 10px;
-            padding-top: 6px;
-            border-top: 1px solid rgba(255, 253, 245, 0.20);
-        }
-        .info-card .vu-eyebrow {
-            margin: 0;
+        /* ---- Christmas hours card: gold sub-labels (Restaurant / Takeaway)
+           above the festive opening times. ---- */
+        .info-card--xmas .xmas-eyebrow {
+            margin: 12px 0 4px;
             font-family: 'Montserrat', sans-serif;
             font-weight: 700;
             font-size: 0.55rem;
@@ -500,18 +483,14 @@
             text-transform: uppercase;
             color: #E0A96D;
         }
-        .info-card .vu-name {
-            margin: 2px 0 2px;
-            font-family: 'Dancing Script', cursive;
-            font-size: 1.35rem;
-            line-height: 1;
-            color: #FFFDF5;
-        }
-        .info-card .vu-where {
-            margin: 0;
-            font-size: 0.72rem;
-            line-height: 1.35;
-            color: #cbd5e1;
+        .info-card--xmas .xmas-eyebrow:first-of-type { margin-top: 0; }
+        .info-card--xmas .xmas-line {
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            margin: 3px 0;
+            font-size: 0.8rem;
+            line-height: 1.3;
         }
 
         /* ---- Footer address cards (user request, from the reference design) ----
@@ -682,10 +661,20 @@
                     <p>Last orders at 8:00pm</p>
                     <a href="restaurant-menu.html" class="btn-outline">Restaurant Menu</a>
                 </div>
-                <div class="info-card info-card--visit">
-                    <h3>Visit Us</h3>
-                    <p class="vu-addr">39 London Road, Basingstoke RG24 7JE</p>
-                    <a href="#" class="btn-outline" data-map-modal>How to Find Us</a>
+                <div class="info-card info-card--xmas">
+                    <h3>Christmas Hours</h3>
+                    <p class="small xmas-eyebrow">Restaurant</p>
+                    <p class="small xmas-line"><span>Christmas Eve</span><span>12pm to 6pm last orders</span></p>
+                    <p class="small xmas-line"><span>Christmas Day</span><span>Closed</span></p>
+                    <p class="small xmas-line"><span>Boxing Day</span><span>Closed</span></p>
+                    <p class="small xmas-line"><span>New Year's Eve</span><span>12pm to 6pm last orders</span></p>
+                    <p class="small xmas-line"><span>New Year's Day</span><span>Closed</span></p>
+                    <p class="small xmas-eyebrow">Takeaway</p>
+                    <p class="small xmas-line"><span>Christmas Eve</span><span>11.30 to 7pm</span></p>
+                    <p class="small xmas-line"><span>Christmas Day</span><span>Closed</span></p>
+                    <p class="small xmas-line"><span>Boxing Day</span><span>Closed</span></p>
+                    <p class="small xmas-line"><span>New Year's Eve</span><span>11.30 to 7pm</span></p>
+                    <p class="small xmas-line"><span>New Year's Day</span><span>Closed</span></p>
                 </div>
             </div>
         </div>
@@ -732,72 +721,6 @@
         </div>
     </footer>
 
-    <!-- ---- Visit Us: map pop-up (mockup only) ---- -->
-    <style>
-        .map-modal {
-            position: fixed;
-            inset: 0;
-            z-index: 10000;          /* clears the floating "All mockups" button (9999) */
-            display: none;
-            align-items: center;
-            justify-content: center;
-            padding: 24px;
-            background: rgba(11, 27, 43, 0.72);
-        }
-        .map-modal.is-open { display: flex; }
-        .map-modal-box {
-            position: relative;
-            width: min(900px, 100%);
-            border-radius: 14px;
-            overflow: hidden;
-            box-shadow: 0 24px 60px rgba(11, 27, 43, 0.4);
-        }
-        .map-modal-box iframe {
-            width: 100%;
-            height: min(70vh, 520px);
-            border: 0;
-            display: block;
-        }
-        .map-modal-close {
-            position: absolute;
-            top: 10px;
-            right: 10px;
-            z-index: 1;
-            width: 38px;
-            height: 38px;
-            border: 0;
-            border-radius: 50%;
-            background: rgba(11, 27, 43, 0.82);
-            color: #ffffff;
-            font-size: 20px;
-            line-height: 1;
-            cursor: pointer;
-        }
-        .map-modal-close:hover { background: var(--forest-dark); }
-    </style>
-
-    <div class="map-modal" id="visit-map-modal" role="dialog" aria-modal="true" aria-label="Oliver's location map">
-        <div class="map-modal-box">
-            <button type="button" class="map-modal-close" aria-label="Close map">&times;</button>
-            <iframe src="https://www.google.com/maps?q=Oliver's+Fish+%26+Chip+Restaurant+39+London+Rd+Old+Basing+Basingstoke+RG24+7JE&output=embed" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Oliver's location map"></iframe>
-        </div>
-    </div>
-
-    <script>
-        (function () {
-            var modal = document.getElementById('visit-map-modal');
-            var trigger = document.querySelector('[data-map-modal]');
-            if (!modal || !trigger) return;
-            function shut() { modal.classList.remove('is-open'); }
-            trigger.addEventListener('click', function (e) {
-                e.preventDefault();
-                modal.classList.add('is-open');
-            });
-            modal.querySelector('.map-modal-close').addEventListener('click', shut);
-            modal.addEventListener('click', function (e) { if (e.target === modal) shut(); });
-            document.addEventListener('keydown', function (e) { if (e.key === 'Escape') shut(); });
-        })();
-    </script>
     <script src="js/nav.js"></script>
 </body>
 </html>

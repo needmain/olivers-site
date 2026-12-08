@@ -276,6 +276,24 @@
         .rst-card p { font-size: 1.06rem; line-height: 1.72; color: var(--rst-ink); margin: 0 0 12px; }
         .rst-card p:last-child { margin-bottom: 0; }
         .rst-muted { display: block; color: var(--rst-mute); font-size: 0.95rem; margin-top: 6px; }
+        .rst-card .rst-xmas-eyebrow {
+            margin: 16px 0 6px;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            font-size: 0.72rem;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--gold);
+        }
+        .rst-card .rst-xmas-line {
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            margin: 4px 0;
+            font-size: 0.95rem;
+            line-height: 1.4;
+        }
+
 
         /* ---- Facilities: SVG ticks in soft-green discs ---- */
         .rst-ticks { list-style: none; margin: 0; padding: 0; display: grid; gap: 15px; }
@@ -655,6 +673,12 @@
                     <h3>Opening hours</h3>
                     <p>Open every day, except Christmas day, Boxing day and New Year's day</p>
                     <p>Monday – Sunday 12pm–9pm<span class="rst-muted">Last orders at 8pm. Our takeaway closes at 9pm.</span></p>
+                    <p class="rst-xmas-eyebrow">Festive hours</p>
+                    <p class="rst-xmas-line"><span>Christmas Eve</span><span>12pm to 6pm last orders</span></p>
+                    <p class="rst-xmas-line"><span>Christmas Day</span><span>Closed</span></p>
+                    <p class="rst-xmas-line"><span>Boxing Day</span><span>Closed</span></p>
+                    <p class="rst-xmas-line"><span>New Year's Eve</span><span>12pm to 6pm last orders</span></p>
+                    <p class="rst-xmas-line"><span>New Year's Day</span><span>Closed</span></p>
                 </article>
                 <article class="rst-card">
                     <h3>Daily specials</h3>
