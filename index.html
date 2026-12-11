@@ -586,7 +586,14 @@
         }
         @media (min-width: 1100px) and (max-width: 1150px){
             body.page-toggle-london .nav-menu a { font-size: 0.75rem; padding: 8px 6px; }
-        }</style>
+        }
+        /* ---- Gas-repairs access notice (TEMPORARY) ----
+           Scoped inline to this page; shared css/style.css stays frozen. Revert:
+           remove this rule and the .notice-banner section from index.html. */
+        .notice-banner { background: #E8C987; border-top: 3px solid #E0A96D; border-bottom: 3px solid #E0A96D; padding: 16px 20px; text-align: center; }
+        .notice-banner-inner { max-width: 820px; margin: 0 auto; }
+        .notice-banner p { font-family: 'Montserrat', sans-serif; font-weight: 600; font-size: 1.02rem; line-height: 1.55; color: #0B1B2B; margin: 0; }
+        </style>
 </head>
 <body class="page-toggle-london">
     <header class="site-header">
@@ -642,6 +649,12 @@
             <svg class="hm-hero-wave" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true" focusable="false">
             <path d="M0,40 C150,10 300,70 470,42 C620,18 780,72 960,46 C1120,22 1300,66 1440,38 L1440,80 L0,80 Z" fill="#FDFAF3"/>
         </svg>
+    </section>
+
+    <section class="notice-banner" aria-label="Important notice">
+        <div class="container notice-banner-inner">
+            <p>Please note, we are open as usual. Emergency gas repairs have closed access for the A30. However, you can access our car park from the other direction, i.e. via Byfleet Avenue.</p>
+        </div>
     </section>
 
     <section class="info-section">
