@@ -7,7 +7,7 @@ A full-width notice banner between the hero section and the hours cards
 (`<section class="notice-banner">`), carrying the dictated copy verbatim:
 
 > Please note, we are open as usual. Emergency gas repairs have closed access
-> for the A30. However, you can access our car park from the other direction,
+> from the A30. However, you can access our car park from the other direction,
 > i.e. via Byfleet Avenue.
 
 Plus a scoped CSS rule (`.notice-banner`, `.notice-banner-inner`,
